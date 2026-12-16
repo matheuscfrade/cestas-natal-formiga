@@ -22,6 +22,7 @@ Se preferir, peça ao Muse para atualizar — ele edita o `dados.json` por você
 |---|---|---|
 | `atualizado_em` | Data e hora da última atualização | `"16/12/2026 13:56"` |
 | `status` | Situação da campanha | `"Arrecadação em andamento"` |
+| `meta` | Meta da campanha em reais (número); `0` ou ausente esconde o card de meta | `2500` |
 | `total_arrecadado` | Total arrecadado em reais (número) | `1234.56` |
 | `numero_doadores` | Quantidade de doadores | `25` |
 | `cestas_previstas` | Cestas previstas / beneficiários | `21` |
@@ -34,7 +35,8 @@ Se preferir, peça ao Muse para atualizar — ele edita o `dados.json` por você
 | `despesas` | Lista de despesas | ver abaixo |
 | `notas_fiscais` | Lista de notas fiscais | ver abaixo |
 
-Contribuição média, total de despesas, saldo e custo médio por cesta são
+Percentual da meta, quanto falta para atingi-la, contribuição média,
+total de despesas, saldo e custo médio por cesta são
 **calculados automaticamente** pela página — não precisam ser informados.
 
 Valores monetários são números, com ponto para os centavos: `1234.56`

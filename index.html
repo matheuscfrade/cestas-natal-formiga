@@ -77,6 +77,31 @@
   .hero-foot div span{display:block;font-size:.85rem;color:#cfe0d2}
   .hero-foot div strong{font-size:1.2rem}
 
+  /* ---------- meta da campanha ---------- */
+  .goal-card{
+    margin-top:16px;border-radius:22px;padding:26px clamp(18px,3.5vw,32px);
+    background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);
+  }
+  .goal-head{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:baseline;justify-content:space-between}
+  .goal-head h2{color:var(--green)}
+  @media (prefers-color-scheme: dark){ .goal-head h2{color:#f0e6c8} }
+  .goal-target{color:var(--muted);font-size:.95rem}
+  .goal-target strong{font-family:"Playfair Display",Georgia,serif;font-size:1.45rem;color:var(--ink)}
+  .goal-track{margin-top:18px;height:22px;border-radius:999px;background:var(--line);overflow:hidden}
+  .goal-fill{
+    height:100%;width:0;border-radius:999px;transition:width .6s ease;
+    background:linear-gradient(90deg,var(--green-2),var(--gold-bright));
+  }
+  .goal-row{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline;justify-content:space-between;margin-top:12px}
+  .goal-row .goal-raised{color:var(--muted)}
+  .goal-row .goal-raised strong{color:var(--ink)}
+  .goal-percent{font-family:"Playfair Display",Georgia,serif;font-size:1.6rem;font-weight:700;color:var(--green-2)}
+  @media (prefers-color-scheme: dark){ .goal-percent{color:#8fd0a8} }
+  .goal-remaining{margin:6px 0 0;color:var(--muted)}
+  .goal-remaining strong{color:var(--ink)}
+  .goal-card.reached{border:2px solid var(--gold-bright);background:var(--gold-soft)}
+  .goal-card.reached .goal-remaining{color:var(--ink);font-weight:600}
+
   /* ---------- contribua via Pix ---------- */
   .pix-card{
     margin-top:16px;border-radius:22px;padding:26px clamp(18px,3.5vw,32px);
@@ -218,7 +243,7 @@
     body{background:#fff}
     .no-print,.invoice-actions{display:none!important}
     .wrap{max-width:none;padding:0}
-    section.card,.kpi,.hero,.banner{box-shadow:none;break-inside:avoid}
+    section.card,.kpi,.hero,.banner,.goal-card,.pix-card{box-shadow:none;break-inside:avoid}
     .hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   }
 </style>
@@ -258,6 +283,23 @@
       <div><span>Entrega prevista</span><strong id="deliveryHero">21/12/2026, às 16:00</strong></div>
     </div>
   </div>
+
+  <!-- Meta da campanha -->
+  <section class="goal-card" id="goalCard" aria-label="Meta da campanha" hidden>
+    <div class="goal-head">
+      <h2>Meta da campanha</h2>
+      <div class="goal-target">Meta de <strong class="num" id="goalValue">R$ 0,00</strong></div>
+    </div>
+    <div class="goal-track" id="goalTrack" role="progressbar" aria-label="Progresso da arrecadação em relação à meta"
+         aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="goal-fill" id="goalFill"></div>
+    </div>
+    <div class="goal-row">
+      <span class="goal-raised"><strong class="num" id="goalRaised">R$ 0,00</strong> arrecadados</span>
+      <span class="goal-percent num" id="goalPercent">0%</span>
+    </div>
+    <p class="goal-remaining" id="goalRemaining"></p>
+  </section>
 
   <!-- Contribua via Pix -->
   <section class="pix-card" aria-label="Contribua via Pix">
@@ -416,6 +458,7 @@
   var PADRAO = {
   "atualizado_em": "16/12/2026 13:56",
   "status": "Arrecadação em andamento",
+  "meta": 2500,
   "total_arrecadado": 0,
   "numero_doadores": 0,
   "cestas_previstas": 21,
@@ -568,6 +611,29 @@
     $("sCostPerBasket").textContent=(despesas>0&&baseCusto>0)?fmt(despesas/baseCusto):"—";
     $("deliveryText").textContent=entrega.longa;
 
+    var meta=num(d.meta), goalCard=$("goalCard");
+    if(meta>0){
+      var pct=arrecadado/meta*100, pctBarra=Math.min(100,Math.max(0,pct));
+      var pctTexto=(Math.round(pct*10)/10).toLocaleString("pt-BR",
+        {minimumFractionDigits:(Math.round(pct*10)%10===0?0:1),maximumFractionDigits:1})+"%";
+      goalCard.hidden=false;
+      goalCard.classList.toggle("reached",arrecadado>=meta);
+      $("goalValue").textContent=fmt(meta);
+      $("goalRaised").textContent=fmt(arrecadado);
+      $("goalPercent").textContent=pctTexto;
+      $("goalFill").style.width=pctBarra+"%";
+      var track=$("goalTrack");
+      track.setAttribute("aria-valuenow",String(Math.round(pctBarra)));
+      track.setAttribute("aria-valuetext",pctTexto+" da meta de "+fmt(meta));
+      $("goalRemaining").innerHTML=arrecadado>=meta
+        ? (arrecadado>meta
+            ? "Meta atingida! Já são <strong>"+esc(fmt(arrecadado-meta))+"</strong> acima da meta — obrigado a todas e todos que contribuíram!"
+            : "Meta atingida! Obrigado a todas e todos que contribuíram!")
+        : "Faltam <strong>"+esc(fmt(meta-arrecadado))+"</strong> para atingir a meta.";
+    }else{
+      goalCard.hidden=true;
+    }
+
     var itens=Array.isArray(d.itens_da_cesta)?d.itens_da_cesta.filter(Boolean):[];
     $("itensLista").innerHTML=itens.map(function(i){return "<li>"+esc(i)+"</li>";}).join("");
     $("itensVazio").style.display=itens.length?"none":"";
@@ -591,7 +657,7 @@
   render(PADRAO);
   fetch("dados.json?v="+Date.now(),{cache:"no-store"})
     .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function(d){ render(Object.assign({},PADRAO,d)); })
+    .then(function(d){ var m=Object.assign({},PADRAO,d); if(!("meta" in d)) m.meta=0; render(m); })
     .catch(function(){ /* mantém os valores padrão embutidos */ });
 
   $("btnCopyPixKey").addEventListener("click",function(){
