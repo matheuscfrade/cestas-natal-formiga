@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "17/12/2026 14:57",
+  "atualizado_em": "17/12/2026 15:28",
   "status": "Arrecadação em andamento",
   "meta": 2500,
   "total_arrecadado": 1775,
@@ -10,7 +10,30 @@
   "inicio_arrecadacao": "16/12/2026",
   "encerramento_contribuicoes": "20/12/2026",
   "compra_e_montagem": "21/12/2026",
-  "itens_da_cesta": [],
+  "itens_da_cesta": [
+    "Azeitona verde com caroço Tio Paco 100 g",
+    "Goiabada Predilecta 300 g",
+    "Biscoito cookies 60 g",
+    "Panettone Fontini de frutas 400 g",
+    "Farofa de mandioca Pachá 250 g",
+    "Biscoito recheado 76 g",
+    "Vinho Collina tinto suave 750 ml",
+    "Torrone Montevergine 17 g",
+    "Macarrão espaguete Santa Amália 500 g",
+    "Biscuit recheado Teens 37 g",
+    "Suco de caju concentrado 500 ml",
+    "Bala mastigável Erlan 70 g",
+    "Batata palha De Minas 80 g",
+    "Gelatina Predilecta 20 g",
+    "Palito de chocolate 68 g",
+    "Uva-passa Odara 100 g",
+    "Pão de mel Bauducco 30 g",
+    "Molho de tomate tradicional 300 g",
+    "Maionese Predilecta 200 g",
+    "Caixa decorada",
+    "Pêssego em calda Tozzi 800 g",
+    "Caixa de bombons Nestlé Especialidades 220 g"
+  ],
   "despesas": [],
   "notas_fiscais": []
 }
