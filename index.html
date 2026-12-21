@@ -318,7 +318,8 @@
     <p>As <strong>25 cestas de Natal foram entregues em 21/12/2026</strong> aos trabalhadores
     terceirizados do Campus Formiga. Nosso muito obrigado aos <strong>37 doadores</strong> que
     contribuíram e ajudaram a tornar esse gesto possível! ❤️</p>
-    <p>A prestação de contas completa da campanha está nesta página.</p>
+    <p id="encerradaComplemento"></p>
+      <p>A prestação de contas completa da campanha está nesta página.</p>
   </section>
 
   <!-- Indicadores -->
@@ -344,7 +345,7 @@
       <div class="k-value num" id="kExpenses">R$ 0,00</div>
     </div>
     <div class="kpi accent">
-      <div class="k-label"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v10M15 9.2c-.6-.8-1.7-1.2-3-1.2-1.8 0-3 .9-3 2.1 0 2.9 6.2 1.6 6.2 4 0 1.2-1.4 2-3.2 2-1.4 0-2.6-.5-3.2-1.4"/></svg>Saldo</div>
+      <div class="k-label"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v10M15 9.2c-.6-.8-1.7-1.2-3-1.2-1.8 0-3 .9-3 2.1 0 2.9 6.2 1.6 6.2 4 0 1.2-1.4 2-3.2 2-1.4 0-2.6-.5-3.2-1.4"/></svg>Saldo final</div>
       <div class="k-value num" id="kBalance">R$ 0,00</div>
     </div>
   </div>
@@ -383,12 +384,13 @@
       identificação individual de quem contribuiu.</p>
     </div></div>
     <div class="summary-strip" style="border-top:none;padding-top:4px;margin-top:8px">
-      <div><span>Total arrecadado</span><strong class="num" id="aRaised">R$ 0,00</strong></div>
+      <div><span>Arrecadado dos doadores</span><strong class="num" id="aRaised">R$ 0,00</strong></div>
+      <div><span>Complemento da equipe da campanha</span><strong class="num" id="aComplemento">R$ 0,00</strong></div>
       <div><span>Doadores</span><strong class="num" id="aDonors">0</strong></div>
       <div><span>Contribuição média</span><strong class="num" id="aAverage">—</strong></div>
     </div>
     <div class="chart-box">
-      <h3>Arrecadado, despesas e saldo</h3>
+      <h3>Arrecadado, complemento, despesas e saldo final</h3>
       <div id="chartBox"></div>
     </div>
   </section>
@@ -408,9 +410,10 @@
       <p class="empty-note" id="expensesEmpty">Nenhuma despesa registrada ainda — elas aparecem aqui após a compra das cestas.</p>
     </div>
     <div class="summary-strip">
-      <div><span>Total arrecadado</span><strong class="num" id="sRaised">R$ 0,00</strong></div>
+      <div><span>Arrecadado dos doadores</span><strong class="num" id="sRaised">R$ 0,00</strong></div>
+      <div><span>Complemento da equipe da campanha</span><strong class="num" id="sComplemento">R$ 0,00</strong></div>
       <div><span>Total de despesas</span><strong class="num" id="sExpenses">R$ 0,00</strong></div>
-      <div><span>Saldo</span><strong class="num" id="sBalance">R$ 0,00</strong></div>
+      <div><span>Saldo final</span><strong class="num" id="sBalance">R$ 0,00</strong></div>
       <div><span>Custo médio por cesta</span><strong class="num" id="sCostPerBasket">—</strong></div>
     </div>
   </section>
@@ -457,6 +460,7 @@
   "meta": 2500,
   "total_arrecadado": 0,
   "numero_doadores": 0,
+    "complemento_equipe": 0,
   "cestas_previstas": 21,
   "cestas_entregues": 25,
   "entrega": "21/12/2026 às 16:00",
@@ -497,15 +501,16 @@
     return dataBR(d)+(temHora?" às "+pad2(d.getHours())+":"+pad2(d.getMinutes()):"");
   }
 
-  function grafico(arrecadado,despesas,saldo){
+  function grafico(arrecadado,complemento,despesas,saldo){
     var linhas=[
       {rotulo:"Arrecadado",valor:arrecadado,cor:"var(--gold-bright)"},
+      {rotulo:"Complemento da equipe",valor:complemento,cor:"var(--green-2)"},
       {rotulo:"Despesas",valor:despesas,cor:"var(--muted)"},
-      {rotulo:"Saldo",valor:Math.max(0,saldo),cor:"var(--green-2)",texto:fmt(saldo)}
+      {rotulo:"Saldo final",valor:Math.max(0,saldo),cor:"var(--green-2)",texto:fmt(saldo)}
     ];
-    var W=720,rowH=46,padT=8,labelW=118,valueW=128,H=padT+linhas.length*rowH+6;
+    var W=720,rowH=46,padT=8,labelW=196,valueW=128,H=padT+linhas.length*rowH+6;
     var maxV=Math.max(arrecadado,despesas,Math.abs(saldo),1),barMax=W-labelW-valueW-16;
-    var svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Gráfico de barras: total arrecadado, despesas e saldo">';
+    var svg='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Gráfico de barras: arrecadado dos doadores, complemento da equipe da campanha, despesas e saldo final">';
     linhas.forEach(function(r,i){
       var y=padT+i*rowH, w=Math.max(r.valor>0?6:0,barMax*r.valor/maxV);
       svg+='<text x="'+(labelW-12)+'" y="'+(y+24)+'" text-anchor="end" font-size="15" font-weight="600" fill="var(--ink)">'+r.rotulo+'</text>';
@@ -580,7 +585,8 @@
     var previstas=inteiro(d.cestas_previstas), entregues=inteiro(d.cestas_entregues);
     var despesasLista=Array.isArray(d.despesas)?d.despesas:[];
     var despesas=despesasLista.reduce(function(a,e){return a+num(e&&e.valor);},0);
-    var saldo=arrecadado-despesas;
+    var complemento=num(d.complemento_equipe);
+    var saldo=arrecadado+complemento-despesas;
     var media=doadores>0?arrecadado/doadores:0;
     var entrega=entregaPartes(d.entrega);
 
@@ -598,14 +604,19 @@
     $("kExpenses").textContent=fmt(despesas);
     $("kBalance").textContent=fmt(saldo);
     $("aRaised").textContent=fmt(arrecadado);
+    $("aComplemento").textContent=fmt(complemento);
     $("aDonors").textContent=doadores;
     $("aAverage").textContent=doadores?fmt(media):"—";
     $("sRaised").textContent=fmt(arrecadado);
+    $("sComplemento").textContent=fmt(complemento);
     $("sExpenses").textContent=fmt(despesas);
     $("sBalance").textContent=fmt(saldo);
     var baseCusto=entregues>0?entregues:previstas;
     $("sCostPerBasket").textContent=(despesas>0&&baseCusto>0)?fmt(despesas/baseCusto):"—";
     $("deliveryText").textContent=entrega.longa;
+    $("encerradaComplemento").innerHTML=complemento>0
+      ? "A arrecadação dos "+doadores+" doadores ficou <strong>"+esc(fmt(complemento))+"</strong> abaixo do custo das cestas — a <strong>equipe da campanha complementou esse valor</strong>, fechando as contas com <strong>saldo final de "+esc(fmt(saldo))+"</strong>."
+      : "";
 
     var meta=num(d.meta), goalCard=$("goalCard");
     if(meta>0){
@@ -625,7 +636,9 @@
         ? (arrecadado>meta
             ? "Meta atingida! Já são <strong>"+esc(fmt(arrecadado-meta))+"</strong> acima da meta — obrigado a todas e todos que contribuíram!"
             : "Meta atingida! Obrigado a todas e todos que contribuíram!")
-        : "A arrecadação ficou <strong>"+esc(fmt(meta-arrecadado))+"</strong> abaixo da meta — e as 25 cestas foram compradas e entregues mesmo assim. Obrigado!";
+        : (complemento>0
+          ? "A arrecadação dos "+doadores+" doadores ficou <strong>"+esc(fmt(meta-arrecadado))+"</strong> abaixo da meta — a <strong>equipe da campanha complementou "+esc(fmt(complemento))+"</strong>, fechando as contas com <strong>saldo final de "+esc(fmt(saldo))+"</strong>. Obrigado!"
+          : "A arrecadação ficou <strong>"+esc(fmt(meta-arrecadado))+"</strong> abaixo da meta — e as 25 cestas foram compradas e entregues mesmo assim. Obrigado!");
     }else{
       goalCard.hidden=true;
     }
@@ -645,7 +658,7 @@
       ? '<tr><td data-label="Total">Total de despesas</td><td></td><td data-label="Total" class="r num">'+fmt(despesas)+"</td></tr>"
       : "";
 
-    grafico(arrecadado,despesas,saldo);
+    grafico(arrecadado,complemento,despesas,saldo);
     notasFiscais(d.notas_fiscais);
     linhaDoTempo(d);
   }
