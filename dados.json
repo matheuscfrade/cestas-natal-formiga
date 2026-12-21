@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "21/12/2026 13:56",
+  "atualizado_em": "21/12/2026 14:04",
   "status": "Arrecadação em andamento",
   "meta": 2594.75,
   "total_arrecadado": 2135,
@@ -34,6 +34,21 @@
     "Pêssego em calda Tozzi 800 g",
     "Caixa de bombons Nestlé Especialidades 220 g"
   ],
-  "despesas": [],
-  "notas_fiscais": []
+  "despesas": [
+    {
+      "data": "21/12/2026",
+      "descricao": "25 cestas de Natal × R$ 103,79 (kit Natal decorado R$ 78,90 + bombons Nestlé Especialidades 220 g R$ 11,99 + pêssego em calda Tozzi R$ 12,90) — Comercial Azevedo",
+      "valor": 2594.75
+    }
+  ],
+  "notas_fiscais": [
+    {
+      "arquivo": "nota-pedido-compra.svg",
+      "descricao": "Pedido de compra — Comercial Azevedo (21/12/2026), total R$ 2.594,75"
+    },
+    {
+      "arquivo": "comprovante-pix.svg",
+      "descricao": "Comprovante de pagamento via Pix — R$ 2.594,75 (21/12/2026)"
+    }
+  ]
 }
